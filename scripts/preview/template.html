@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>LoveGalaxy particle preview</title>
+<meta name="claude:search" content="A private test bench for the LoveGalaxy particle portrait engine. A photo is rebuilt from tens of thousands of glowing, twinkling pastel stars that gather out of a lavender and cyan spiral galaxy with nebula clouds. Touch or drag to part the stars, double-tap to scatter and reform, and tune star size, glow, background visibility and quality. Works on phones; photos stay in the browser.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500&family=Inter:wght@400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE tender, quiet, night-sky. IDEA a planetarium dome: the portrait is the sky.
+   PICTURE the live star portrait fills the screen. COLOUR deep night, starlight ivory,
+   pastel lavender/pink/cyan status accents, one gold accent for controls.
+   TYPE Cormorant for titles, Inter for controls. LAYOUT full-bleed stage, compact header
+   with a status pill, frosted bottom dock, settings slide up as a sheet. */
+:root{color-scheme:dark;--bg:#02030a;--ink:#f4efe6;--dim:rgba(244,239,230,.55);--faint:rgba(244,239,230,.4);--gold:#e9c98a;--line:rgba(255,255,255,.1);--glass:rgba(10,14,34,.72)}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;background:var(--bg);color:var(--ink);overflow:hidden}
+body{font:15px/1.45 Inter,system-ui,sans-serif;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;user-select:none}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+button{font:inherit;color:inherit;cursor:pointer}
+button:focus-visible,input:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<style>
+#stage{position:fixed;inset:0}
+header{position:fixed;inset:0 0 auto;display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:max(14px,env(safe-area-inset-top)) 16px 28px;background:linear-gradient(rgba(2,3,10,.8),rgba(2,3,10,0));pointer-events:none}
+header>*{pointer-events:auto}
+.eyebrow{display:flex;align-items:center;gap:8px;margin:0;font-size:11px;color:var(--faint)}
+.brand{font:500 15px/1 "Cormorant Garamond",Georgia,serif;color:rgba(244,239,230,.9)}
+.badge{border:1px solid var(--line);border-radius:999px;padding:2px 8px;white-space:nowrap}
+h1{margin:4px 0 0;font:500 22px/1.15 "Cormorant Garamond",Georgia,serif}
+.pill{margin-top:10px;display:inline-flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:999px;background:rgba(0,0,0,.3);padding:6px 12px;font-size:12px;color:rgba(244,239,230,.75);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.dot{width:8px;height:8px;border-radius:50%;background:rgba(255,255,255,.4)}
+.dot[data-p=analyzing]{background:var(--gold);animation:pulse 1.2s infinite}
+.dot[data-p=forming]{background:#c9b6ff;animation:pulse 1.2s infinite}
+.dot[data-p=formed]{background:#8ff0ff}
+.dot[data-p=dispersing]{background:#ffb3d9;animation:pulse 1.2s infinite}
+.dot[data-p=dispersed]{background:#ffb3d9}
+.dot[data-p=error]{background:#f2a7bd}
+@keyframes pulse{50%{opacity:.35}}
+.fps{color:var(--faint);font-variant-numeric:tabular-nums}
+#details{margin:8px 0 0;display:grid;grid-template-columns:auto auto;gap:2px 12px;border:1px solid var(--line);border-radius:12px;background:rgba(0,0,0,.45);padding:8px 12px;font:10.5px/1.6 ui-monospace,Menlo,monospace;color:rgba(244,239,230,.6);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+#details dd{margin:0}
+.langs{flex:none;display:flex;border:1px solid var(--line);border-radius:999px;padding:2px;background:rgba(0,0,0,.3);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.langs button{border:0;background:none;border-radius:999px;min-height:32px;padding:0 10px;font-size:12px;color:var(--dim)}
+.langs button[aria-pressed=true]{background:rgba(255,255,255,.14);color:var(--ink)}
+</style>
+<div id="stage" aria-label="Particle portrait"></div>
+<header>
+  <div>
+    <p class="eyebrow"><span class="brand">LoveGalaxy</span><span class="badge" id="badge"></span></p>
+    <h1 id="title">Particle Lab</h1>
+    <button type="button" class="pill" id="pill" aria-expanded="false" aria-controls="details"><span class="dot" id="dot" aria-hidden="true"></span><span id="phase"></span><span class="fps" id="fps"></span></button>
+    <dl id="details" hidden></dl>
+  </div>
+  <div class="langs" role="group" aria-label="Language"><button type="button" data-lang="en">English</button><button type="button" data-lang="uz">Oʻzbekcha</button></div>
+</header>
+<style>
+.bottom{position:fixed;inset:auto 0 0;display:flex;flex-direction:column;align-items:center;gap:10px;padding:0 12px max(12px,env(safe-area-inset-bottom))}
+.msg{width:100%;max-width:440px;display:flex;align-items:flex-start;gap:12px;border-radius:18px;padding:12px 16px;font-size:14px;backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px)}
+.msg p{margin:0;flex:1}
+#error{background:rgba(42,18,32,.9);border:1px solid rgba(242,167,189,.35);color:#f8c9d7}
+#fallback{background:rgba(10,14,34,.85);border:1px solid var(--line);color:rgba(244,239,230,.8);font-size:13px}
+.link{border:0;background:none;color:var(--dim);font-size:13px;min-height:32px;padding:0}
+#hint{margin:0;max-width:290px;text-align:center;font-size:12px;color:var(--dim);pointer-events:none;transition:opacity .6s}
+.dock{width:100%;max-width:440px;display:flex;gap:4px;padding:6px;border:1px solid var(--line);border-radius:24px;background:var(--glass);box-shadow:0 10px 40px rgba(0,0,0,.45);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+.dock button{flex:1;min-height:56px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;border:0;border-radius:18px;background:none;font-size:11.5px;line-height:1.15;color:rgba(244,239,230,.82);padding:0 2px}
+.dock button:active{background:rgba(255,255,255,.1)}
+.dock button.accent{color:var(--gold)}
+.dock svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+</style>
+<div class="bottom">
+  <div id="fallback" class="msg" hidden><p></p></div>
+  <div id="error" class="msg" role="alert" hidden><p id="error-text"></p><button type="button" class="link" id="dismiss"></button></div>
+  <p id="hint"></p>
+  <nav class="dock">
+    <button id="toggle" type="button"><svg viewBox="0 0 24 24" aria-hidden="true" id="toggle-icon"></svg><span id="toggle-label"></span></button>
+    <button id="replay" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12a8 8 0 1 0 2.3-5.6M4 4v4h4"/></svg><span id="replay-label"></span></button>
+    <button id="photo" type="button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="5" width="17" height="14" rx="2.5"/><circle cx="9" cy="10" r="1.6"/><path d="m20.5 16-4.5-4.5L7 19"/></svg><span id="photo-label"></span></button>
+    <button id="settings" type="button" class="accent" aria-expanded="false" aria-controls="panel"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h10M18 7h2M4 17h4M12 17h8M16 5v4M10 15v4"/></svg><span id="settings-label"></span></button>
+  </nav>
+</div>
+<input id="file" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+<style>
+/* Immersive while the love letter plays; controls return in the final scene. */
+header,.bottom{transition:opacity .6s ease,visibility .6s}
+body[data-scene]:not([data-scene=final]) header,body[data-scene]:not([data-scene=final]) .bottom{opacity:0;visibility:hidden;pointer-events:none}
+#panel{position:fixed;inset:auto 0 0;max-height:64dvh;overflow-y:auto;background:rgba(6,10,26,.95);border-top:1px solid var(--line);border-radius:24px 24px 0 0;padding:8px 20px max(20px,env(safe-area-inset-bottom));box-shadow:0 -20px 60px rgba(0,0,0,.5);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px)}
+@media(min-width:900px){#panel{inset:0 0 0 auto;width:380px;max-height:none;border-radius:0;border-top:0;border-left:1px solid var(--line)}.grab{display:none}}
+.grab{width:40px;height:4px;border-radius:999px;background:rgba(255,255,255,.2);margin:0 auto 8px}
+.panel-head{display:flex;justify-content:space-between;align-items:center}
+.panel-head h2{margin:0;font:500 22px/1.1 "Cormorant Garamond",Georgia,serif}
+.panel-head .link{min-height:44px}
+.group{border-top:1px solid rgba(255,255,255,.06);padding:16px 0}
+.group:first-child{border-top:0;padding-top:4px}
+.group h3{margin:0 0 10px;font-size:12px;font-weight:500;color:rgba(244,239,230,.45)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{min-height:36px;border-radius:999px;border:1px solid var(--line);background:rgba(255,255,255,.04);padding:0 14px;font-size:13px;color:rgba(244,239,230,.72)}
+.chip[aria-pressed=true]{border-color:rgba(233,201,138,.6);background:rgba(233,201,138,.12);color:var(--gold)}
+.slider{display:block;padding:6px 0}
+.slider span{display:flex;justify-content:space-between;font-size:13px;color:rgba(244,239,230,.75)}
+.slider output{color:var(--faint);font-variant-numeric:tabular-nums}
+.slider input{-webkit-appearance:none;appearance:none;width:100%;height:28px;margin-top:4px;background:transparent}
+.slider input::-webkit-slider-runnable-track{height:3px;border-radius:999px;background:rgba(255,255,255,.14)}
+.slider input::-moz-range-track{height:3px;border-radius:999px;background:rgba(255,255,255,.14)}
+.slider input::-webkit-slider-thumb{-webkit-appearance:none;width:20px;height:20px;margin-top:-8.5px;border-radius:50%;background:var(--gold);box-shadow:0 0 0 4px rgba(233,201,138,.15)}
+.slider input::-moz-range-thumb{width:20px;height:20px;border:0;border-radius:50%;background:var(--gold)}
+.field{display:block;margin:0 0 12px}
+.field span{display:block;margin-bottom:6px;font-size:13px;color:rgba(244,239,230,.75)}
+.field input,.field textarea{width:100%;border:1px solid var(--line);border-radius:12px;background:rgba(255,255,255,.05);color:var(--ink);font:16px/1.45 Inter,system-ui,sans-serif;padding:10px 12px;user-select:text}
+.field textarea{resize:vertical;min-height:120px}
+.field input:focus,.field textarea:focus{outline:2px solid rgba(233,201,138,.6);outline-offset:1px}
+.check{display:flex;align-items:center;gap:10px;margin:4px 0 8px;font-size:13.5px;color:rgba(244,239,230,.8)}
+.check input{width:20px;height:20px;accent-color:var(--gold)}
+.note{margin:6px 0 0;font-size:12px;color:var(--faint)}
+</style>
+<section id="panel" hidden aria-labelledby="panel-title">
+  <div class="grab" aria-hidden="true"></div>
+  <div class="panel-head"><h2 id="panel-title"></h2><button id="close" class="link" type="button"></button></div>
+  <div id="panel-body"></div>
+</section>
+<script>/*__BUNDLE__*/</script>
+</body>
+</html>

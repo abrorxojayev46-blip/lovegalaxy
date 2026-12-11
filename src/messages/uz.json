@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "title": "LoveGalaxy",
+    "description": "Bitta rasm va maktubni sevganingiz uchun nurli galaktikaga aylantiring."
+  },
+  "common": {
+    "brand": "LoveGalaxy",
+    "language": "Til",
+    "languages": {
+      "en": "English",
+      "uz": "Oʻzbekcha"
+    }
+  },
+  "home": {
+    "tagline": "Minglab yulduzlardan qayta yaratilgan surat.",
+    "status": "LoveGalaxy ishlab chiqilmoqda. Yaratish studiyasi hali ochilmagan.",
+    "labLink": "Zarrachalar laboratoriyasini ochish (shaxsiy test sahifasi)",
+    "create": "LoveGalaxy yarating"
+  },
+  "lab": {
+    "title": "Zarrachalar laboratoriyasi",
+    "subtitle": "Shaxsiy test sahifasi — ommaga ochiq emas",
+    "choosePhoto": "Rasm tanlash",
+    "demoPortrait": "Namuna: portret",
+    "demoFullLength": "Namuna: murakkab fon",
+    "errors": {
+      "invalidType": "Faqat JPG, PNG yoki WebP rasmlar qabul qilinadi.",
+      "tooLarge": "Rasm hajmi {maxMb} MB dan oshmasligi kerak.",
+      "tooSmall": "Rasmning eng qisqa tomoni kamida {min} piksel boʻlishi kerak.",
+      "decodeFailed": "Bu rasmni ochib boʻlmadi. Iltimos, boshqa rasmni tanlang.",
+      "empty": "Fayl boʻsh.",
+      "engine": "Portretni yaratishda xatolik yuz berdi."
+    },
+    "actions": {
+      "disperse": "Tarqatish",
+      "reform": "Qayta yigʻish",
+      "replay": "Yigʻilishni qayta koʻrish",
+      "photo": "Rasmingiz"
+    },
+    "hint": "Yulduzlarga teging yoki barmogʻingizni suring. Tarqatish yoki qayta yigʻish uchun ikki marta teging.",
+    "phase": {
+      "idle": "Rasm kutilmoqda",
+      "analyzing": "Rasm tahlil qilinmoqda…",
+      "forming": "Yigʻilmoqda",
+      "formed": "Yigʻildi",
+      "dispersing": "Tarqalmoqda",
+      "dispersed": "Tarqaldi",
+      "error": "Xatolik"
+    },
+    "panel": {
+      "show": "Sozlamalar",
+      "hide": "Sozlamalarni yopish",
+      "photo": "Rasm",
+      "look": "Koʻrinish",
+      "distribution": "Zarrachalar joylashuvi",
+      "performance": "Unumdorlik",
+      "colour": "Rang",
+      "motion": "Harakat"
+    },
+    "controls": {
+      "preset": "Uslub",
+      "presets": {
+        "classic": "Klassik",
+        "softDream": "Mayin orzu",
+        "starburst": "Yulduz portlashi"
+      },
+      "colorMode": "Rang",
+      "colorModes": {
+        "pastel": "Pastel galaktika",
+        "original": "Asl ranglar",
+        "golden": "Oltin",
+        "moonlight": "Oy nuri",
+        "rose": "Atirgul"
+      },
+      "size": "Yulduz oʻlchami",
+      "glow": "Nur",
+      "speed": "Animatsiya tezligi",
+      "twinkle": "Miltillash",
+      "interaction": "Teginish kuchi",
+      "density": "Zarrachalar zichligi",
+      "backgroundVisibility": "Fon koʻrinishi",
+      "subjectFocus": "Insonga eʼtibor",
+      "edgeDetail": "Yuz tafsilotlari",
+      "brightnessResponse": "Yorqinlik kontrasti",
+      "quality": "Sifat",
+      "qualities": {
+        "auto": "Avtomatik",
+        "low": "Past",
+        "medium": "Oʻrta",
+        "high": "Yuqori",
+        "ultra": "Ultra"
+      }
+    },
+    "stats": {
+      "fps": "FPS",
+      "particles": "Yulduzlar",
+      "tier": "Daraja",
+      "renderer": "Chizish usuli",
+      "sampling": "Tahlil",
+      "fallback": "Bu qurilmada WebGL mavjud emas — soddalashtirilgan rejim ishlatilmoqda.",
+      "details": "Batafsil",
+      "measuring": "oʻlchanmoqda…"
+    },
+    "badge": "Shaxsiy test",
+    "dismiss": "Yopish"
+  },
+  "experience": {
+    "openLabel": "Konvertni ochish",
+    "tapToOpen": "Ochish uchun teging",
+    "continue": "Davom etish",
+    "autoContinueIn": "{seconds} soniyadan soʻng davom etadi",
+    "readAgain": "Maktubni qayta oʻqish",
+    "watchAgain": "Yulduzlarni qayta koʻrish",
+    "close": "Yopish",
+    "salutation": "Azizim {name},",
+    "signature": "Abadiy seniki, {name}",
+    "dock": "Maktub",
+    "settings": {
+      "section": "Sevgi maktubi",
+      "sender": "Ismingiz",
+      "recipient": "Qabul qiluvchining ismi",
+      "title": "Sarlavha",
+      "body": "Maktub",
+      "finalMessage": "Yakuniy xabar (ixtiyoriy)",
+      "autoContinue": "Oʻqib boʻlgach avtomatik davom etish",
+      "delay": "Kutish vaqti (soniya)",
+      "play": "Maktubni boshlash",
+      "sample": "Namuna matn",
+      "note": "Faqat shu qurilmada — hech narsa saqlanmaydi yoki yuborilmaydi."
+    },
+    "sample": {
+      "sender": "Aziz",
+      "recipient": "Malika",
+      "title": "Osmonimdagi eng yorqin yulduzimga",
+      "body": "Baʼzi tunlari osmonga qarab yulduzlarni sanashga urinaman, lekin har safar adashib qolaman, chunki xayollarim yana senga qaytadi.\n\nSen oddiy kunlarni kichik bayramlarga, sokin lahzalarni esa qalbimda asraydigan xotiralarga aylantirding. Kulguing, sabring va hamma narsani uydek iliq his qildirganing uchun rahmat.\n\nQayerga borsak ham, yoningda yurishni istayman — har qanday osmon ostida, har bir faslda.",
+      "finalMessage": "Sen mening butun galaktikamsan."
+    }
+  },
+  "create": {
+    "title": "LoveGalaxy yarating",
+    "photo": "Rasm",
+    "choosePhoto": "Rasm tanlash uchun teging",
+    "changePhoto": "Almashtirish uchun teging",
+    "recipient": "Qabul qiluvchining ismi",
+    "sender": "Ismingiz",
+    "letterTitle": "Sarlavha (ixtiyoriy)",
+    "letter": "Sevgi maktubingiz",
+    "finalMessage": "Yakuniy xabar (ixtiyoriy)",
+    "autoContinue": "Oʻqib boʻlgach avtomatik davom etish",
+    "delay": "{seconds} soniyadan soʻng davom etish",
+    "preview": "Koʻrib chiqish",
+    "publish": "Eʼlon qilish",
+    "publishing": "Eʼlon qilinmoqda…",
+    "closePreview": "Koʻrishni yopish",
+    "required": "Rasm, qabul qiluvchining ismi va maktubingizni kiriting.",
+    "failed": "Eʼlon qilib boʻlmadi. Qaytadan urinib koʻring.",
+    "rateLimited": "Juda koʻp urinish. Biroz kutib, qaytadan urinib koʻring.",
+    "doneTitle": "LoveGalaxy tayyor",
+    "shareLabel": "Ulashish havolasi — shuni yuboring",
+    "copy": "Nusxalash",
+    "copied": "Nusxalandi",
+    "open": "Ochish",
+    "editLabel": "Shaxsiy tahrirlash havolasi — sir saqlang",
+    "editNote": "Bu havolani saqlab qoʻying. U faqat bir marta koʻrsatiladi va keyinroq LoveGalaxyni tahrirlash yoki oʻchirish imkonini beradi. Uni qabul qiluvchiga hech qachon yubormang."
+  }
+}

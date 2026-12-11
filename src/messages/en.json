@@ -1,0 +1,166 @@
+{
+  "meta": {
+    "title": "LoveGalaxy",
+    "description": "Turn a photo and a letter into a galaxy of light for someone you love."
+  },
+  "common": {
+    "brand": "LoveGalaxy",
+    "language": "Language",
+    "languages": {
+      "en": "English",
+      "uz": "Oʻzbekcha"
+    }
+  },
+  "home": {
+    "tagline": "A photograph, rebuilt from thousands of stars.",
+    "status": "LoveGalaxy is in development. The creation studio is not open yet.",
+    "labLink": "Open the particle lab (private test page)",
+    "create": "Create your LoveGalaxy"
+  },
+  "lab": {
+    "title": "Particle Lab",
+    "subtitle": "Private test page — not public",
+    "choosePhoto": "Choose photo",
+    "demoPortrait": "Demo: portrait",
+    "demoFullLength": "Demo: busy background",
+    "errors": {
+      "invalidType": "Only JPG, PNG or WebP photos are accepted.",
+      "tooLarge": "The photo must be {maxMb} MB or smaller.",
+      "tooSmall": "The photo must be at least {min} pixels on its shortest side.",
+      "decodeFailed": "This photo could not be opened. Please try another one.",
+      "empty": "The file is empty.",
+      "engine": "Something went wrong while building the portrait."
+    },
+    "actions": {
+      "disperse": "Disperse",
+      "reform": "Reform",
+      "replay": "Replay formation",
+      "photo": "Your photo"
+    },
+    "hint": "Touch or drag across the stars. Double-tap to disperse or reform.",
+    "phase": {
+      "idle": "Waiting for a photo",
+      "analyzing": "Analysing the photo…",
+      "forming": "Forming",
+      "formed": "Formed",
+      "dispersing": "Dispersing",
+      "dispersed": "Dispersed",
+      "error": "Error"
+    },
+    "panel": {
+      "show": "Settings",
+      "hide": "Close settings",
+      "photo": "Photo",
+      "look": "Appearance",
+      "distribution": "Particle distribution",
+      "performance": "Performance",
+      "colour": "Colour",
+      "motion": "Motion"
+    },
+    "controls": {
+      "preset": "Style",
+      "presets": {
+        "classic": "Classic",
+        "softDream": "Soft dream",
+        "starburst": "Starburst"
+      },
+      "colorMode": "Colour",
+      "colorModes": {
+        "pastel": "Pastel galaxy",
+        "original": "Original",
+        "golden": "Golden",
+        "moonlight": "Moonlight",
+        "rose": "Rose"
+      },
+      "size": "Star size",
+      "glow": "Glow",
+      "speed": "Animation speed",
+      "twinkle": "Twinkle",
+      "interaction": "Touch strength",
+      "density": "Particle density",
+      "backgroundVisibility": "Background visibility",
+      "subjectFocus": "Focus on the person",
+      "edgeDetail": "Facial detail",
+      "brightnessResponse": "Brightness contrast",
+      "quality": "Quality",
+      "qualities": {
+        "auto": "Automatic",
+        "low": "Low",
+        "medium": "Medium",
+        "high": "High",
+        "ultra": "Ultra"
+      }
+    },
+    "stats": {
+      "fps": "FPS",
+      "particles": "Stars",
+      "tier": "Tier",
+      "renderer": "Renderer",
+      "sampling": "Analysis",
+      "fallback": "WebGL is not available on this device — using the simplified renderer.",
+      "details": "Details",
+      "measuring": "measuring…"
+    },
+    "badge": "Private lab",
+    "dismiss": "Dismiss"
+  },
+  "experience": {
+    "openLabel": "Open the envelope",
+    "tapToOpen": "Tap to open",
+    "continue": "Continue",
+    "autoContinueIn": "Continuing in {seconds} s",
+    "readAgain": "Read the letter again",
+    "watchAgain": "Watch the stars again",
+    "close": "Close",
+    "salutation": "My dearest {name},",
+    "signature": "Forever yours, {name}",
+    "dock": "Love letter",
+    "settings": {
+      "section": "Love letter",
+      "sender": "Your name",
+      "recipient": "Recipient's name",
+      "title": "Title",
+      "body": "Letter",
+      "finalMessage": "Final message (optional)",
+      "autoContinue": "Continue automatically after reading",
+      "delay": "Delay (seconds)",
+      "play": "Play the love letter",
+      "sample": "Use sample text",
+      "note": "Only on this device — nothing is saved or sent."
+    },
+    "sample": {
+      "sender": "Alex",
+      "recipient": "Sam",
+      "title": "To the brightest star in my sky",
+      "body": "Some nights I look up and try to count the stars, and every time I lose count, because my thoughts drift back to you.\n\nYou turned ordinary days into small celebrations, and quiet moments into memories I keep close. Thank you for your laughter, your patience, and the way you make everything feel like home.\n\nWherever we go, I want to walk beside you — under every sky, through every season.",
+      "finalMessage": "You are my whole galaxy."
+    }
+  },
+  "create": {
+    "title": "Create your LoveGalaxy",
+    "photo": "Photo",
+    "choosePhoto": "Tap to choose a photo",
+    "changePhoto": "Tap to change",
+    "recipient": "Recipient's name",
+    "sender": "Your name",
+    "letterTitle": "Title (optional)",
+    "letter": "Your love letter",
+    "finalMessage": "Final message (optional)",
+    "autoContinue": "Continue automatically after reading",
+    "delay": "Continue after {seconds} seconds",
+    "preview": "Preview",
+    "publish": "Publish",
+    "publishing": "Publishing…",
+    "closePreview": "Close preview",
+    "required": "Add a photo, the recipient's name and your letter.",
+    "failed": "Publishing failed. Please try again.",
+    "rateLimited": "Too many tries. Please wait a little and try again.",
+    "doneTitle": "Your LoveGalaxy is ready",
+    "shareLabel": "Share link — send this to them",
+    "copy": "Copy",
+    "copied": "Copied",
+    "open": "Open",
+    "editLabel": "Private edit link — keep it secret",
+    "editNote": "Save this link. It is shown only once and lets you edit or delete your LoveGalaxy later. Never send it to the recipient."
+  }
+}
