@@ -11,7 +11,14 @@ export function db(): SupabaseClient {
   const url = process.env.SUPABASE_URL;
   const key = process.env.SUPABASE_SERVICE_ROLE_KEY;
   if (!url || !key) throw new Error("LoveGalaxy server is not configured (SUPABASE_URL / SUPABASE_SERVICE_ROLE_KEY).");
-  client ??= createClient(url, key, { auth: { persistSession: false, autoRefreshToken: false } });
+  // Accept the Project URL however it was pasted (e.g. with "/rest/v1/" or a trailing slash).
+  let origin: string;
+  try {
+    origin = new URL(url.trim()).origin;
+  } catch {
+    throw new Error("SUPABASE_URL is not a valid URL.");
+  }
+  client ??= createClient(origin, key.trim(), { auth: { persistSession: false, autoRefreshToken: false } });
   return client;
 }
 
